@@ -21,6 +21,14 @@ body {
   pointer-events: none;
 }
 
+/* Phones on their side and very short windows: the scene keeps a readable size and the page scrolls. */
+@media (max-height: 620px) {
+  .ascii-scene {
+    position: absolute;
+    height: max(100lvh, 640px);
+  }
+}
+
 /* Read aloud, never shown. */
 .spoken {
   position: absolute;

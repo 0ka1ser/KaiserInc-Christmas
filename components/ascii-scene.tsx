@@ -153,11 +153,17 @@ export function AsciiScene() {
 
     const listeners = new AbortController();
     const options = { signal: listeners.signal, passive: true };
-    const moveTo = ({ clientX, clientY }: { clientX: number; clientY: number }) => {
+    /** Where an event is on the canvas, which scrolls with the page on short screens. */
+    const pointOf = ({ clientX, clientY }: { clientX: number; clientY: number }): Point => {
+      const { left, top } = canvas.getBoundingClientRect();
+      return { x: clientX - left, y: clientY - top };
+    };
+    const moveTo = (event: { clientX: number; clientY: number }) => {
+      const { x, y } = pointOf(event);
       if (present) {
-        stroke = { x: stroke.x + clientX - pointer.x, y: stroke.y + clientY - pointer.y };
+        stroke = { x: stroke.x + x - pointer.x, y: stroke.y + y - pointer.y };
       }
-      pointer = { x: clientX, y: clientY };
+      pointer = { x, y };
       present = true;
     };
     const leave = () => {
@@ -183,11 +189,13 @@ export function AsciiScene() {
       "click",
       (event) => {
         if (!isOnScene(event)) return;
-        const at = { x: event.clientX, y: event.clientY };
+        const at = pointOf(event);
         if (tree?.isGift(at)) {
           isOpen = !isOpen;
           tree.hopGifts();
           speak();
+          // On a short screen the phrase would show up out of sight, at the top of the page.
+          if (isOpen) window.scrollTo({ top: 0, behavior: "smooth" });
         } else if (tree?.isFireplace(at)) {
           isBurning = !isBurning;
         }
