@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "KaiserInc Natal",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev", "--port", "3025"],
+      "port": 3025
+    }
+  ]
+}
