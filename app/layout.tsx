@@ -5,7 +5,7 @@ import "./globals.css";
 
 const robotoMono = Roboto_Mono({ subsets: ["latin"], variable: "--font-roboto-mono" });
 
-export const metadata: Metadata = { title: "KaiserInc Natal" };
+export const metadata: Metadata = { title: "KaiserInc Christmas" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
